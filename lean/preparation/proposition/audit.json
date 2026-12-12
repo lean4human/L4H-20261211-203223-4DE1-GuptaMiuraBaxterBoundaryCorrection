@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Corners have two neighbours and noncorner edge cells have three. The rule also applies to grids with two rows.",
+      "clause": "grid-adjacency",
+      "conclusion": "Lean selects precisely the grid edges of Section Three. The corrected Chinese assumptions give this condition in both directions.",
+      "definitions": "Two nonnegative absolute coordinate differences sum to one exactly when one is one and the other is zero. Adding one to each Fin coordinate preserves both differences.",
+      "dependencies": "The predicate uses the two actual Fin coordinates and their integer absolute differences, as in the grid definition in Section Three.",
+      "hypotheses": "All grids used here have both dimensions at least two and use the full physical rectangle.",
+      "nonvacuity": "At the smallest width and length there are horizontal and vertical pairs. A pair differing by one and two in its coordinates has distance three.",
+      "quantifiers": "For every grid and each pair of its cells, both coordinates range over the actual rows and columns.",
+      "scope_and_credit": "The review covers the adjacency in Gupta’s full height-function model. The corrected Chinese assumptions explicitly require equality of the other coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree four the boundary width is two. The corner and all boundary cells obey the same unit-edge rule as other cells.",
+      "clause": "height-normalisation-and-edges",
+      "conclusion": "The subtype describes precisely the integer maps normalized at the upper left corner with absolute difference one along every edge.",
+      "definitions": "A height function is a complete map from the grid cells to the integers. Normalization fixes the upper left corner, and the absolute-value test permits either sign on an edge.",
+      "dependencies": "Section Three gives the height-function definition. The target uses integer heights and the adjacency predicate for the physical grid.",
+      "hypotheses": "Every count occurs on a positive, connected rectangle, so the normalized corner exists and each cell is connected to it.",
+      "nonvacuity": "The height given by the sum of the zero-based coordinates meets the normalization and unit-edge rule. A path from the origin bounds the absolute height by the grid distance, so the admissible space is finite.",
+      "quantifiers": "The normalization applies to the unique cell with both coordinates zero. The unit-difference condition applies to every adjacent pair.",
+      "scope_and_credit": "The clause fixes the normalization of complete height functions. Lemma Three dot One establishes the corresponding flip-graph interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Corners and edges are tested against their actual neighbours. The dimension bounds exclude isolated cells and the associated vacuous extremum tests.",
+      "clause": "strict-extremum-count",
+      "conclusion": "Lean counts cells satisfying either extremum test, then counts the complete normalized functions with exactly that many such cells, as required by Definition Three dot Three.",
+      "definitions": "A minimum has all neighbouring heights one higher, and a maximum has all neighbouring heights one lower. The disjunction counts cells of either kind.",
+      "dependencies": "Section Three supplies the local conditions. Lemma Three dot One relates extrema to flip-graph degree and Definition Three dot Three defines the total count.",
+      "hypotheses": "Every admitted cell has a neighbour, so the strict minimum and maximum tests cannot both hold at a cell.",
+      "nonvacuity": "Grid finiteness and the height bound ensure finite cardinalities. The alternating parity height on the smallest admissible rectangle supplies actual extrema of both types.",
+      "quantifiers": "For each height function and each cell, both extremum tests quantify over every adjacent cell. The required number of extremum cells is exactly the given degree.",
+      "scope_and_credit": "The conjecture concerns the total count across all splits into minima and maxima. Gupta’s separate residual degree conjecture concerns each positive split and a restricted class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree four, widths three, four and five give weights three, negative three and one at width two. The length bound includes its first value.",
+      "clause": "high-region-polynomial",
+      "conclusion": "At the boundary width, the basis product for node i has factors negative one minus j divided by i minus j over all other node indices j. Canceling factorials gives the exact weight in the Lean sum.",
+      "definitions": "Write q for the degree minus one. At nodes q plus i for i from zero to q minus one, the Lagrange basis value at q minus one is negative one to power i times q choose i plus one.",
+      "dependencies": "Lemma Nine dot Nine gives rational interpolation and Theorem Nine dot Ten gives the unconditional per-variable degree bound and the threshold.",
+      "hypotheses": "The node widths and the fixed length are at least q. The width degree is at most q minus one by Theorem Nine dot Ten, so q distinct evaluations determine that slice.",
+      "nonvacuity": "The nodes are distinct rationals, so no basis denominator vanishes. Agreement on the infinite high-region rectangle also makes the bivariate polynomial unique.",
+      "quantifiers": "For each degree the same polynomial agrees everywhere on the high region. For each admitted length, the Lean sum uses consecutive high-region nodes in the width coordinate.",
+      "scope_and_credit": "Gupta’s already defined high-region polynomial is evaluated on the first boundary width. Its total degree and the separate residual conjecture are unnecessary for this evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree four the width is two and the allowed lengths start at three. Table Two gives twelve minus four times the length in this case.",
+      "clause": "boundary-subtraction",
+      "conclusion": "The count is the minuend and the interpolated polynomial value is the subtrahend. Rational arithmetic accommodates the negative values in Gupta’s table.",
+      "definitions": "The correction is the rational cast of the exact count on the boundary grid minus the high-region polynomial evaluated on that same grid.",
+      "dependencies": "Section Eleven, subsection Three defines this difference. Lemma Nine dot Eight and Proposition Eleven dot Eight give polynomiality in the larger dimension.",
+      "hypotheses": "The width is at least two, and the length is at least the degree minus one. Exactly the chosen width lies below the threshold.",
+      "nonvacuity": "Every admitted degree has infinitely many permitted lengths, and each subtracted evaluation is determined by actual high-region counts.",
+      "quantifiers": "For every admitted degree the selected width is one below threshold, and the signed subtraction is taken at every length at or above the threshold.",
+      "scope_and_credit": "Conjecture Eleven dot Seven asks for the specified slope at the first width below threshold. The general polynomiality of the correction is a proved result in Gupta’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree four the index is one, so the sum has one term and its quotient is one. Every evaluation of the formula is at a positive index.",
+      "clause": "positive-index-baxter",
+      "conclusion": "The formula gives the first values one, two and six. Its value at the designated index is multiplied by negative four to obtain the proposed slope.",
+      "definitions": "The Baxter sum multiplies three binomial coefficients with consecutive lower indices and divides by the index plus one times the corresponding coefficient choose two.",
+      "dependencies": "Gupta’s second footnote cites the Baxter sequence and fixes its indexing. The frozen texts use the standard finite binomial formula with that convention.",
+      "hypotheses": "The Baxter index is positive, so the denominator is positive. The convention matches Gupta’s footnote, which starts from the second entry of the cited list.",
+      "nonvacuity": "The first summand is strictly positive because all three lower indices are in range. Other summands are nonnegative and the denominator is strictly positive.",
+      "quantifiers": "The Baxter term is evaluated at the degree minus three for every admitted degree. The finite summation runs from zero through one less than that positive sequence index.",
+      "scope_and_credit": "Gupta proposes the occurrence of Baxter numbers in the correction. The On-Line Encyclopedia of Integer Sequences provides the cited sequence convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree four and lengths three and four, Table Two gives zero and negative four. A zero correction at one length is consistent with a nonzero slope.",
+      "clause": "affine-identity-and-slope",
+      "conclusion": "The signed subtraction equals the affine expression on the entire length range. Positivity of the Baxter number makes the slope negative and the degree exactly one.",
+      "definitions": "The affine expression has that rational intercept and slope negative four times the Baxter number at degree minus three. The length is cast to a rational.",
+      "dependencies": "Lemma Nine dot Eight and Theorem Nine dot Ten give rational polynomiality of the difference, and positivity of the Baxter numbers gives the stated degree.",
+      "hypotheses": "The degree and length bounds cover the integers in the stated ranges and include their lower endpoints. Neither a split of the degree nor a separate width parameter is required.",
+      "nonvacuity": "The length range is infinite, so agreement on that range determines the polynomial and its leading coefficient. A single intercept serves every length for the given degree.",
+      "quantifiers": "For every natural degree at least four, a rational intercept is chosen before the universal choice of natural length over the full stated range.",
+      "scope_and_credit": "Chakshu Gupta posed this exact claim in Conjecture Eleven dot Seven, reports computational agreement through degree eleven, and records that a proof is open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c6686523f6174f785e36a271cfedfa1725a0db275f13dc5c3a38cf6fab7d3ce",
+  "repository": "lean4human/L4H-20261211-203223-4DE1-GuptaMiuraBaxterBoundaryCorrection",
+  "reviewer_operation": "site-review-c-tgbe05hcMy6FYLmxf9b7MyKPKOMmQ8CJxYhqMCEqE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen manuscript and Lean target with Gupta’s Section Three, the high-region polynomial in Theorem Nine dot Ten, the correction defined in Section Eleven, subsection Three, and the complete claim of Conjecture Eleven dot Seven and Footnote Two. Together the seven clauses account for the full grid and normalization, the exact total extremum count, the unique polynomial and its boundary evaluation, the signed difference, the positive Baxter indexing and the quantifier order of the affine identity. The corrected Chinese assumptions express the same grid edges as the English, paper and Lean.",
+  "source_digest": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016",
+  "target_id": "proposition"
+}

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Two cells are neighbours when they differ by one in a single coordinate.",
+      "id": "grid-adjacency",
+      "lean_fragment": "    let Cell := Fin m × Fin n\n    let adjacent := fun (u v : Cell) =>\n      Int.natAbs ((u.1.val : ℤ) - (v.1.val : ℤ)) +\n        Int.natAbs ((u.2.val : ℤ) - (v.2.val : ℤ)) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the $m\\times n$ grid, a height function assigns an integer to each cell, has $h(1,1)=0$, and satisfies $|h(u)-h(v)|=1$ on every grid edge.",
+      "id": "height-normalisation-and-edges",
+      "lean_fragment": "    Nat.card {h : Cell → ℤ //\n      (∀ u : Cell, u.1.val = 0 → u.2.val = 0 → h u = 0) ∧\n      (∀ u v : Cell, adjacent u v → Int.natAbs (h u - h v) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cell is a strict local minimum if all its neighbours have height one higher, and a strict local maximum if all its neighbours have height one lower. Let $E_d(m,n)$ count these height functions with exactly $d$ strict local extrema in total.",
+      "id": "strict-extremum-count",
+      "lean_fragment": "    let countExtrema := fun (h : Cell → ℤ) =>\n      Nat.card {u : Cell //\n        (∀ v : Cell, adjacent u v → h v = h u + 1) ∨\n        (∀ v : Cell, adjacent u v → h v = h u - 1)}\n    Nat.card {h : Cell → ℤ //\n      (∀ u : Cell, u.1.val = 0 → u.2.val = 0 → h u = 0) ∧\n      (∀ u v : Cell, adjacent u v → Int.natAbs (h u - h v) = 1) ∧\n      countExtrema h = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $d\\ge 4$, let $p_d(X,Y)\\in\\mathbb{Q}[X,Y]$ be the unique polynomial with $p_d(m,n)=E_d(m,n)$ for all $m,n\\ge d-1$.",
+      "id": "high-region-polynomial",
+      "lean_fragment": "  let highPolynomialOnBoundary := fun (d n : ℕ) =>\n    Finset.sum (Finset.range (d - 1)) (fun i =>\n      (-1 : ℚ) ^ i * (Nat.choose (d - 1) (i + 1) : ℚ) *\n        (countHeightFunctions d (d - 1 + i) n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nB_d^{(d-2)}(n)=E_d(d-2,n)-p_d(d-2,n),\\qquad n\\ge d-1.\n$$",
+      "id": "boundary-subtraction",
+      "lean_fragment": "    ∃ c : ℚ, ∀ n : ℕ, d - 1 ≤ n →\n      (countHeightFunctions d (d - 2) n : ℚ) - highPolynomialOnBoundary d n =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 1$, the Baxter numbers are indexed by $\\operatorname{Bax}(1)=1,\\operatorname{Bax}(2)=2,\\operatorname{Bax}(3)=6$. Equivalently, they are given by\n$$\n\\operatorname{Bax}(k)=\n\\frac{\\displaystyle\\sum_{i=0}^{k-1}\n\\binom{k+1}{i}\\binom{k+1}{i+1}\\binom{k+1}{i+2}}\n{(k+1)\\binom{k+1}{2}}.\n$$",
+      "id": "positive-index-baxter",
+      "lean_fragment": "  let baxter := fun (k : ℕ) =>\n    Finset.sum (Finset.range k) (fun i =>\n      (Nat.choose (k + 1) i : ℚ) *\n        (Nat.choose (k + 1) (i + 1) : ℚ) *\n        (Nat.choose (k + 1) (i + 2) : ℚ)) /\n      (((k : ℚ) + 1) * (Nat.choose (k + 1) 2 : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gupta conjectures that for every $d\\ge 4$ the correction $B_d^{(d-2)}$ is a polynomial of degree one on this range, with leading coefficient $-4\\operatorname{Bax}(d-3)$. Equivalently, for each such $d$ there is a single $c_d\\in\\mathbb{Q}$ such that for every integer $n\\ge d-1$,\n$$\nB_d^{(d-2)}(n)=c_d-4\\operatorname{Bax}(d-3)n.\n$$",
+      "id": "affine-identity-and-slope",
+      "lean_fragment": "  ∀ d : ℕ, 4 ≤ d →\n    ∃ c : ℚ, ∀ n : ℕ, d - 1 ≤ n →\n      (countHeightFunctions d (d - 2) n : ℚ) - highPolynomialOnBoundary d n =\n        c - 4 * baxter (d - 3) * (n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71cc86b4aaa01aad14ac19737d4b8e5caa65b07a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition counts normalized integer height functions, evaluates the high-region polynomial at the first width below threshold by interpolation, and states the conjectured linear correction with its Baxter slope.",
+      "credit": "Chakshu Gupta posed the conjecture, proved the high-region polynomiality and reported transfer-matrix agreement through degree eleven. His second footnote identifies the Baxter indexing in the On-Line Encyclopedia of Integer Sequences.",
+      "motivation": "At the first width below Gupta’s polynomial threshold, the exact degree counts can differ from the polynomial. The conjectured slope would establish that the threshold is sharp at every degree covered.",
+      "statement": "On the $m\\times n$ grid, a height function assigns an integer to each cell, has $h(1,1)=0$, and satisfies $|h(u)-h(v)|=1$ on every grid edge. A cell is a strict local minimum if all its neighbours have height one higher, and a strict local maximum if all its neighbours have height one lower. Let $E_d(m,n)$ count these height functions with exactly $d$ strict local extrema in total. By the height-function correspondence, this counts the degree-$d$ vertices of the Miura-ori flip graph for $m,n\\ge 2$.\n\nFor each $d\\ge 4$, let $p_d(X,Y)\\in\\mathbb{Q}[X,Y]$ be the unique polynomial with $p_d(m,n)=E_d(m,n)$ for all $m,n\\ge d-1$. Define\n$$\nB_d^{(d-2)}(n)=E_d(d-2,n)-p_d(d-2,n),\\qquad n\\ge d-1.\n$$\nFor $k\\ge 1$, the Baxter numbers are indexed by $\\operatorname{Bax}(1)=1,\\operatorname{Bax}(2)=2,\\operatorname{Bax}(3)=6$. Equivalently, they are given by\n$$\n\\operatorname{Bax}(k)=\n\\frac{\\displaystyle\\sum_{i=0}^{k-1}\n\\binom{k+1}{i}\\binom{k+1}{i+1}\\binom{k+1}{i+2}}\n{(k+1)\\binom{k+1}{2}}.\n$$\n\nGupta conjectures that for every $d\\ge 4$ the correction $B_d^{(d-2)}$ is a polynomial of degree one on this range, with leading coefficient $-4\\operatorname{Bax}(d-3)$. Equivalently, for each such $d$ there is a single $c_d\\in\\mathbb{Q}$ such that for every integer $n\\ge d-1$,\n$$\nB_d^{(d-2)}(n)=c_d-4\\operatorname{Bax}(d-3)n.\n$$",
+      "title": "Gupta’s Baxter boundary correction for the Miura-ori flip graph"
+    },
+    "zh": {
+      "contribution": "冻结命题计数经归一化的整值高度函数，用插值求出高区多项式在阈值以下第一格宽度的值，并陈述具有指定 Baxter 斜率的一次修正猜想。",
+      "credit": "Chakshu Gupta 提出 Baxter 边界修正猜想，证明高区的多项式性，并报告转移矩阵核对至度数十一。其论文脚注二说明 Baxter 数在《整数序列在线百科全书》中的取项方式。",
+      "motivation": "网格宽度降到多项式适用阈值以下一格时，精确度数计数可能开始偏离多项式。猜想指定的斜率将说明该阈值在所涉的每个度数上都是最优的。",
+      "statement": "在 $m\\times n$ 网格上，高度函数给每个格子赋予整数高度，满足 $h(1,1)=0$，并且每条网格边的两端都满足 $|h(u)-h(v)|=1$。若一个格子的所有邻格都比它高一，则该格为严格局部极小值格。若所有邻格都比它低一，则该格为严格局部极大值格。记 $E_d(m,n)$ 为严格局部极值格总数恰为 $d$ 的高度函数个数。当 $m,n\\ge 2$ 时，按原文的高度函数对应，这也是三浦折叠翻转图中度数为 $d$ 的顶点数。\n\n对每个 $d\\ge 4$，令 $p_d(X,Y)\\in\\mathbb{Q}[X,Y]$ 为满足 $p_d(m,n)=E_d(m,n)$ 对所有 $m,n\\ge d-1$ 成立的唯一多项式。定义\n$$\nB_d^{(d-2)}(n)=E_d(d-2,n)-p_d(d-2,n),\\qquad n\\ge d-1.\n$$\nBaxter 数从 $k=1$ 编号，前三项为 $\\operatorname{Bax}(1)=1,\\operatorname{Bax}(2)=2,\\operatorname{Bax}(3)=6$。其公式为\n$$\n\\operatorname{Bax}(k)=\n\\frac{\\displaystyle\\sum_{i=0}^{k-1}\n\\binom{k+1}{i}\\binom{k+1}{i+1}\\binom{k+1}{i+2}}\n{(k+1)\\binom{k+1}{2}}.\n$$\n\nGupta 猜想，对每个 $d\\ge 4$，边界修正 $B_d^{(d-2)}$ 在上述范围内为一次多项式，首项系数为 $-4\\operatorname{Bax}(d-3)$。等价地，对每个这样的 $d$，存在一个有理数 $c_d$，使得每个整数 $n\\ge d-1$ 都满足\n$$\nB_d^{(d-2)}(n)=c_d-4\\operatorname{Bax}(d-3)n.\n$$",
+      "title": "Gupta 关于三浦折叠翻转图的 Baxter 边界修正猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203223-4DE1-GuptaMiuraBaxterBoundaryCorrection",
+  "review_scope": {
+    "boundary_cases": "The smallest instance has degree four and width two, with larger dimension at least three. The first Baxter index is one. Every corner and every cell of the two-row grid is treated using its actual neighbours.",
+    "correspondence": {
+      "conclusion": "For every admitted degree there is a single rational intercept common to all allowed larger dimensions. At each such dimension the correction equals that intercept minus four times the Baxter number at index degree minus three times the larger dimension.",
+      "correspondence": "Adding one to each zero-based cell coordinate gives the paper’s coordinates. Lagrange interpolation in the width coordinate evaluates the unique high-region polynomial one step below its first node, using full extremum counts at the high-region nodes.",
+      "definitions": "The grid has integer heights normalized at its upper left cell. Edges join cells at Manhattan distance one, and extrema are tested against every existing neighbour. The correction subtracts the evaluation of the rational high-region polynomial from the full count.",
+      "hypotheses": "The degree is at least four. The smaller dimension is the degree minus two, and the larger dimension ranges over all integers at least the degree minus one. The Baxter sequence starts at index one.",
+      "reviewer": "site-review-c-tgbe05hcMy6FYLmxf9b7MyKPKOMmQ8CJxYhqMCEqE",
+      "scope": "The target represents Gupta’s independently posed Baxter onset defect conjecture. The paper proves the high-region and boundary polynomiality statements and reports computational support for the specific slope through degree eleven.",
+      "source_statement": "Gupta’s Conjecture Eleven dot Seven specifies the degree and slope of the first boundary correction for every degree at least four. The previous page gives the definition of that correction and the range of the larger dimension."
+    },
+    "dependencies": "Section Three gives the height-function model and its count. Lemma Nine dot Nine and Theorem Nine dot Ten supply the unique high-region polynomial and its unconditional degree in each variable. Footnote Two fixes the Baxter indexing. The Lean target imports Mathlib.",
+    "domains": "Degrees and grid dimensions are integers in positive ranges and are represented by natural numbers. Heights are integers, counts are finite cardinalities, and the subtraction, polynomial evaluation, Baxter division and affine equality use rational arithmetic.",
+    "nonvacuity": "Every admitted degree has infinitely many valid lengths, and all interpolation nodes lie in the high region. The distance to the normalized corner bounds integer heights. The Baxter numerator has a positive term and its denominator is positive.",
+    "preparer": "site-publication-71cc86b4aaa01aad14ac19737d4b8e5caa65b07a",
+    "reviewer": "site-review-c-tgbe05hcMy6FYLmxf9b7MyKPKOMmQ8CJxYhqMCEqE",
+    "source_sha256": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016",
+    "target_digest": "3aa2252e1d4b3ad6ef196b312a7a11b89d3153b33cffc71c5c7a2f4f78e2d114"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chakshu Gupta"
+    ],
+    "locator": "Conjecture Eleven dot Seven on page twenty-nine, in Section Eleven, subsection Three. Section Three gives the count and Theorem Nine dot Ten gives the polynomial.",
+    "path": "README.md",
+    "prior_credit": "Chakshu Gupta posed the conjecture and reported computational agreement through degree eleven. The paper proves the high-region polynomiality and cites the Baxter sequence in its second footnote.",
+    "revision": "71cc86b4aaa01aad14ac19737d4b8e5caa65b07a",
+    "sha256": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016"
+  },
+  "source_digest": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016",
+  "sources": {
+    "README.md": {
+      "sha256": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let countHeightFunctions := fun (d m n : ℕ) =>\n    let Cell := Fin m × Fin n\n    let adjacent := fun (u v : Cell) =>\n      Int.natAbs ((u.1.val : ℤ) - (v.1.val : ℤ)) +\n        Int.natAbs ((u.2.val : ℤ) - (v.2.val : ℤ)) = 1\n    let countExtrema := fun (h : Cell → ℤ) =>\n      Nat.card {u : Cell //\n        (∀ v : Cell, adjacent u v → h v = h u + 1) ∨\n        (∀ v : Cell, adjacent u v → h v = h u - 1)}\n    Nat.card {h : Cell → ℤ //\n      (∀ u : Cell, u.1.val = 0 → u.2.val = 0 → h u = 0) ∧\n      (∀ u v : Cell, adjacent u v → Int.natAbs (h u - h v) = 1) ∧\n      countExtrema h = d}\n  let baxter := fun (k : ℕ) =>\n    Finset.sum (Finset.range k) (fun i =>\n      (Nat.choose (k + 1) i : ℚ) *\n        (Nat.choose (k + 1) (i + 1) : ℚ) *\n        (Nat.choose (k + 1) (i + 2) : ℚ)) /\n      (((k : ℚ) + 1) * (Nat.choose (k + 1) 2 : ℚ))\n  let highPolynomialOnBoundary := fun (d n : ℕ) =>\n    Finset.sum (Finset.range (d - 1)) (fun i =>\n      (-1 : ℚ) ^ i * (Nat.choose (d - 1) (i + 1) : ℚ) *\n        (countHeightFunctions d (d - 1 + i) n : ℚ))\n  ∀ d : ℕ, 4 ≤ d →\n    ∃ c : ℚ, ∀ n : ℕ, d - 1 ≤ n →\n      (countHeightFunctions d (d - 2) n : ℚ) - highPolynomialOnBoundary d n =\n        c - 4 * baxter (d - 3) * (n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "3aa2252e1d4b3ad6ef196b312a7a11b89d3153b33cffc71c5c7a2f4f78e2d114"
+  },
+  "target_id": "proposition"
+}
