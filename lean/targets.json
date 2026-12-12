@@ -31,8 +31,8 @@
         "locator": "Conjecture Eleven dot Seven on page twenty-nine, in Section Eleven, subsection Three. Section Three gives the count and Theorem Nine dot Ten gives the polynomial.",
         "path": "README.md",
         "prior_credit": "Chakshu Gupta posed the conjecture and reported computational agreement through degree eleven. The paper proves the high-region polynomiality and cites the Baxter sequence in its second footnote.",
-        "revision": "4c43d62ad05ffcd452a9732ed664833d6482ae96",
-        "sha256": "c0ca431a241fc520def385d50b30232fe19db821b79d58c3a64488389c7a0b82"
+        "revision": "71cc86b4aaa01aad14ac19737d4b8e5caa65b07a",
+        "sha256": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016"
       },
       "state": "preparing",
       "target_digest": "3aa2252e1d4b3ad6ef196b312a7a11b89d3153b33cffc71c5c7a2f4f78e2d114"
