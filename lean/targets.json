@@ -24,6 +24,30 @@
           "value": "这一猜想确定网格较短一边比多项式阈值少一时，边界修正的精确斜率。猜想若成立，该阈值在所涉的每个度数上都是最优的。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest instance has degree four and width two, with larger dimension at least three. The first Baxter index is one. Every corner and every cell of the two-row grid is treated using its actual neighbours.",
+        "correspondence": {
+          "conclusion": "For every admitted degree there is a single rational intercept common to all allowed larger dimensions. At each such dimension the correction equals that intercept minus four times the Baxter number at index degree minus three times the larger dimension.",
+          "correspondence": "Adding one to each zero-based cell coordinate gives the paper’s coordinates. Lagrange interpolation in the width coordinate evaluates the unique high-region polynomial one step below its first node, using full extremum counts at the high-region nodes.",
+          "definitions": "The grid has integer heights normalized at its upper left cell. Edges join cells at Manhattan distance one, and extrema are tested against every existing neighbour. The correction subtracts the evaluation of the rational high-region polynomial from the full count.",
+          "hypotheses": "The degree is at least four. The smaller dimension is the degree minus two, and the larger dimension ranges over all integers at least the degree minus one. The Baxter sequence starts at index one.",
+          "reviewer": "site-review-c-tgbe05hcMy6FYLmxf9b7MyKPKOMmQ8CJxYhqMCEqE",
+          "scope": "The target represents Gupta’s independently posed Baxter onset defect conjecture. The paper proves the high-region and boundary polynomiality statements and reports computational support for the specific slope through degree eleven.",
+          "source_statement": "Gupta’s Conjecture Eleven dot Seven specifies the degree and slope of the first boundary correction for every degree at least four. The previous page gives the definition of that correction and the range of the larger dimension."
+        },
+        "dependencies": "Section Three gives the height-function model and its count. Lemma Nine dot Nine and Theorem Nine dot Ten supply the unique high-region polynomial and its unconditional degree in each variable. Footnote Two fixes the Baxter indexing. The Lean target imports Mathlib.",
+        "domains": "Degrees and grid dimensions are integers in positive ranges and are represented by natural numbers. Heights are integers, counts are finite cardinalities, and the subtraction, polynomial evaluation, Baxter division and affine equality use rational arithmetic.",
+        "evidence": {
+          "audit_sha256": "5025dbfea396e7f573bd3f00939f9d39e271f51243b829432bb617ecaebd0e9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c6686523f6174f785e36a271cfedfa1725a0db275f13dc5c3a38cf6fab7d3ce"
+        },
+        "nonvacuity": "Every admitted degree has infinitely many valid lengths, and all interpolation nodes lie in the high region. The distance to the normalized corner bounds integer heights. The Baxter numerator has a positive term and its denominator is positive.",
+        "preparer": "site-publication-71cc86b4aaa01aad14ac19737d4b8e5caa65b07a",
+        "reviewer": "site-review-c-tgbe05hcMy6FYLmxf9b7MyKPKOMmQ8CJxYhqMCEqE",
+        "source_sha256": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016",
+        "target_digest": "3aa2252e1d4b3ad6ef196b312a7a11b89d3153b33cffc71c5c7a2f4f78e2d114"
+      },
       "source": {
         "authors": [
           "Chakshu Gupta"
@@ -34,7 +58,7 @@
         "revision": "71cc86b4aaa01aad14ac19737d4b8e5caa65b07a",
         "sha256": "7f8beecc17a362092feb9b1e928a03db03f1acc1f34da6cdbcf4dfc5d1be3016"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3aa2252e1d4b3ad6ef196b312a7a11b89d3153b33cffc71c5c7a2f4f78e2d114"
     }
   }
